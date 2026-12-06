@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BiteEZ — Khana Ho Khaas, BiteEZ Hai Paas! | Daily Lunch & Tiffin Delivery</title>
+  <title>BiteEZ — Khana Ho Khaas, BiteEZ Hai Paas! | Lunch, Dinner & Meal Subscriptions</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Fredoka for bold friendly headings, Plus Jakarta Sans & Noto Sans Devanagari for crisp bilingual English + Hindi -->
@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Leaflet map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <script>
     tailwind.config = {
@@ -58,6 +60,9 @@
       background:
         radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
         linear-gradient(135deg, #5c3a21 0%, #3e2514 55%, #4d2f1a 100%);
+    }
+    #delivery-map {
+      height: 300px;
     }
   </style>
 </head>
@@ -276,7 +281,7 @@
           Day-Wise <span class="text-brand-orange">Weekly Menu</span>
         </h2>
         <p class="mt-2.5 text-stone-600 text-sm sm:text-base font-medium">
-          Every BiteEz meal comes freshly packed in a hygienic 5-compartment tray with <span class="font-bold text-brand-forest">Sabzi, Daal, Jeera Rice, Salad &amp; Butter Tawa Roti</span>.
+          Every regular meal includes <span class="font-bold text-brand-forest">1 sabji, 1 daal, jeera rice, 4 rotis &amp; salad</span>, freshly packed in a hygienic tray. Priority meals include a sweet on 2 days each week; the sweet days may vary with the weekly menu.
         </p>
       </div>
 
@@ -325,10 +330,10 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="inline-block bg-brand-forestPale text-brand-forest font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
-          Two Lunch Options
+          Two Thali Options
         </span>
         <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-forest">
-          Two Lunch Options — <span class="text-brand-orange">Same Great Taste!</span>
+          Two Thali Options — <span class="text-brand-orange">Same Great Taste!</span>
         </h2>
         <p class="mt-3 text-stone-600 text-sm sm:text-base font-medium">
           Pick the thali size that suits your hunger. Both feature our daily rotating menu cooked fresh every morning.
@@ -345,7 +350,7 @@
                   <i class="fa-solid fa-bowl-rice"></i>
                 </div>
                 <div>
-                  <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-forest">Regular Lunch</h3>
+                  <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-forest">Regular Meals</h3>
                   <p class="text-xs font-bold text-stone-500">Wholesome everyday meal</p>
                 </div>
               </div>
@@ -357,7 +362,7 @@
             </div>
 
             <p class="mt-5 text-stone-700 font-medium text-sm sm:text-base">
-              Wholesome, everyday meals for your daily needs: <span class="font-bold text-brand-forest">Sabzi, Daal, Jeera Rice, Butter Roti &amp; Fresh Salad</span>.
+              Wholesome, everyday meals for your daily needs: <span class="font-bold text-brand-forest">1 Sabzi, 1 Daal, Jeera Rice, 4 Rotis &amp; Fresh Salad</span>.
             </p>
 
             <ul class="mt-6 space-y-3">
@@ -377,7 +382,7 @@
                 <span class="w-7 h-7 rounded-lg bg-brand-forest text-brand-yellow flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-heart-pulse text-xs"></i>
                 </span>
-                <span class="font-bold text-sm text-stone-800">Balanced Daily Nutrition</span>
+                <span class="font-bold text-sm text-stone-800">1 Sabzi • 1 Daal • Jeera Rice • 4 Rotis • Salad</span>
               </li>
             </ul>
           </div>
@@ -390,7 +395,7 @@
               class="w-full inline-flex items-center justify-center gap-2 bg-brand-forest hover:bg-brand-forestLight text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-95"
             >
               <i class="fa-brands fa-whatsapp text-lg text-brand-yellow"></i>
-              <span>Order Regular Lunch (₹70)</span>
+              <span>Order Regular Meal (₹70)</span>
             </a>
           </div>
         </div>
@@ -410,7 +415,7 @@
                   <i class="fa-solid fa-crown"></i>
                 </div>
                 <div>
-                  <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-orange">Priority Lunch</h3>
+                  <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-orange">Priority Meals</h3>
                   <p class="text-xs font-bold text-stone-500">Everything in Regular + Extras</p>
                 </div>
               </div>
@@ -422,7 +427,7 @@
             </div>
 
             <p class="mt-5 text-stone-700 font-medium text-sm sm:text-base">
-              Everything in Regular Lunch, upgraded with special extras to satisfy bigger appetites and sweet cravings!
+              Includes <span class="font-bold text-brand-forest">1 Sabzi, 1 Daal, Jeera Rice, 4 Rotis &amp; Salad</span>, with a sweet on 2 days each week. Choose extra rotis or other add-ons when ordering.
             </p>
 
             <ul class="mt-6 space-y-3">
@@ -430,7 +435,7 @@
                 <span class="w-7 h-7 rounded-lg bg-brand-orange text-white flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-plus text-xs"></i>
                 </span>
-                <span class="font-bold text-sm text-stone-800">Extra Butter Roti Included Every Day</span>
+                <span class="font-bold text-sm text-stone-800">Choose Extra Rotis &amp; Other Add-ons</span>
               </li>
               <li class="flex items-center gap-3 bg-amber-50 p-3 rounded-xl border border-brand-orange/25">
                 <span class="w-7 h-7 rounded-lg bg-brand-orange text-white flex items-center justify-center shrink-0">
@@ -442,7 +447,7 @@
                 <span class="w-7 h-7 rounded-lg bg-brand-orange text-white flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-star text-xs"></i>
                 </span>
-                <span class="font-bold text-sm text-stone-800">More Variety &amp; Same Great Homely Taste</span>
+                <span class="font-bold text-sm text-stone-800">Add-on availability and prices confirmed on WhatsApp</span>
               </li>
             </ul>
           </div>
@@ -455,7 +460,7 @@
               class="w-full inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-95"
             >
               <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>Order Priority Lunch (₹80)</span>
+              <span>Order Priority Meal (₹80)</span>
             </a>
           </div>
         </div>
@@ -478,12 +483,12 @@
           Monthly <span class="text-brand-yellow">Subscription Plans</span>
         </h2>
         <p class="mt-3 text-emerald-100 text-sm sm:text-base font-medium">
-          Applicable on <span class="text-brand-yellow font-bold">Both Regular Lunch &amp; Priority Lunch</span>. Pay once for the month and enjoy stress-free daily meals!
+          Choose Regular or Priority for 30 days. Both plans include your choice of lunch, dinner, or both, with all seven weekly menu options.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <!-- LUNCH ONLY MONTHLY SUBSCRIPTION -->
+        <!-- REGULAR MONTHLY SUBSCRIPTION -->
         <div class="bg-brand-cream text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-brand-yellow/50 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-4 mb-5">
@@ -491,39 +496,42 @@
                 <i class="fa-solid fa-sun"></i>
               </div>
               <div>
-                <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-forest leading-tight">
-                  Lunch Only Monthly Subscription
-                </h3>
+                <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-forest leading-tight">Regular Meals</h3>
                 <p class="text-xs sm:text-sm font-semibold text-stone-600 mt-0.5">
-                  Get delicious lunch everyday with a simple monthly plan.
+                  Homestyle thali • ₹70 per meal
                 </p>
               </div>
+            </div>
+
+            <div class="bg-brand-forest text-white rounded-2xl p-4 text-center">
+              <p class="text-sm font-bold text-emerald-100">30 days • 1 meal each day</p>
+              <p class="font-heading font-bold text-3xl text-brand-yellow">₹2,100 <span class="text-sm text-white">per month</span></p>
+              <p class="text-xs text-emerald-100">Choose lunch or dinner • Both meals daily: ₹4,200</p>
             </div>
 
             <ul class="space-y-3 mt-6">
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-forest text-lg"></i>
-                <span>Daily lunch (Regular ₹70/meal or Priority ₹80/meal)</span>
+                <span>1 sabji, 1 daal, jeera rice, 4 rotis &amp; salad</span>
               </li>
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-forest text-lg"></i>
-                <span>Pay once for the month — zero daily payment hassle</span>
+                <span>All seven day-wise menu options, repeated through the 30 days</span>
               </li>
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-forest text-lg"></i>
-                <span>Hassle-free &amp; punctual doorstep delivery</span>
+                <span>Choose lunch, dinner, or both</span>
               </li>
             </ul>
 
-            <!-- 2x Special Lunches Bonus -->
             <div class="mt-6 bg-brand-forestPale border border-brand-forest/25 rounded-2xl p-4 flex items-start gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-brand-forest text-brand-yellow flex items-center justify-center font-heading font-bold text-lg shrink-0 shadow">
                 2x
               </div>
               <div class="text-xs sm:text-sm">
-                <p class="font-extrabold text-brand-forest">Regular Lunch Subscribers (under Lunch + Dinner plan):</p>
+                <p class="font-extrabold text-brand-forest">Monthly subscription bonus</p>
                 <p class="text-stone-700 font-medium mt-0.5">
-                  Get <span class="font-extrabold text-brand-forest">2 Special Lunches</span> from our side on two different days of the month!
+                  Get <span class="font-extrabold text-brand-forest">2 extra special thalis</span> for lunch or dinner, or <span class="font-extrabold text-brand-forest">4 extra special thalis</span> when subscribing to both.
                 </p>
               </div>
             </div>
@@ -531,21 +539,20 @@
 
           <div class="mt-8">
             <a
-              href="https://wa.me/917250656346?text=Hi%20BiteEz!%20I%20want%20to%20subscribe%20to%20the%20*Lunch%20Only%20Monthly%20Subscription*.%20Please%20share%20monthly%20details!"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#order-builder"
+              data-subscription-tier="regular"
               class="w-full inline-flex items-center justify-center gap-2 bg-brand-forest hover:bg-brand-forestLight text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-95"
             >
               <i class="fa-brands fa-whatsapp text-lg text-brand-yellow"></i>
-              <span>Subscribe Lunch Only</span>
+              <span>Choose Regular Subscription</span>
             </a>
           </div>
         </div>
 
-        <!-- LUNCH + DINNER MONTHLY SUBSCRIPTION -->
+        <!-- PRIORITY MONTHLY SUBSCRIPTION -->
         <div class="bg-brand-cream text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-brand-orange flex flex-col justify-between relative">
           <div class="absolute -top-3.5 right-6 bg-brand-orange text-white font-extrabold text-xs uppercase tracking-wider px-4 py-1 rounded-full shadow-md">
-            Complete Day Solution
+            Popular • Add-ons
           </div>
 
           <div>
@@ -554,39 +561,42 @@
                 <i class="fa-solid fa-cloud-sun"></i>
               </div>
               <div>
-                <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-orange leading-tight">
-                  Lunch + Dinner Monthly Subscription
-                </h3>
+                <h3 class="font-heading font-bold text-2xl sm:text-3xl text-brand-orange leading-tight">Priority Meals</h3>
                 <p class="text-xs sm:text-sm font-semibold text-stone-600 mt-0.5">
-                  Get both lunch and dinner (Regular or Priority).
+                  More choice • ₹80 per meal
                 </p>
               </div>
+            </div>
+
+            <div class="bg-brand-orange text-white rounded-2xl p-4 text-center">
+              <p class="text-sm font-bold text-amber-100">30 days • 1 meal each day</p>
+              <p class="font-heading font-bold text-3xl">₹2,400 <span class="text-sm">per month</span></p>
+              <p class="text-xs text-amber-100">Choose lunch or dinner • Both meals daily: ₹4,800</p>
             </div>
 
             <ul class="space-y-3 mt-6">
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-orange text-lg"></i>
-                <span>Eat both value and variety every single day</span>
+                <span>1 sabji, 1 daal, jeera rice, 4 rotis &amp; salad</span>
               </li>
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-orange text-lg"></i>
-                <span>Complete, balanced meal solution for your day</span>
+                <span>1 sweet on 2 days each week</span>
               </li>
               <li class="flex items-center gap-3 text-sm sm:text-base font-semibold text-stone-700">
                 <i class="fa-solid fa-circle-check text-brand-orange text-lg"></i>
-                <span>Ideal for students, hostels, PGs &amp; busy professionals</span>
+                <span>All seven day-wise menu options • Add extra rotis or other options</span>
               </li>
             </ul>
 
-            <!-- 4x Special Lunches Bonus -->
             <div class="mt-6 bg-amber-100/90 border border-brand-orange/35 rounded-2xl p-4 flex items-start gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-brand-orange text-white flex items-center justify-center font-heading font-bold text-lg shrink-0 shadow">
-                4x
+                2x
               </div>
               <div class="text-xs sm:text-sm">
-                <p class="font-extrabold text-brand-orange">Priority Lunch Subscribers (under Lunch + Dinner plan):</p>
+                <p class="font-extrabold text-brand-orange">Monthly subscription bonus</p>
                 <p class="text-stone-700 font-medium mt-0.5">
-                  Get <span class="font-extrabold text-brand-orange">4 Special Lunches</span> from our side on four different days of the month!
+                  Get <span class="font-extrabold text-brand-orange">2 extra special thalis</span> for lunch or dinner, or <span class="font-extrabold text-brand-orange">4 extra special thalis</span> when subscribing to both.
                 </p>
               </div>
             </div>
@@ -594,16 +604,22 @@
 
           <div class="mt-8">
             <a
-              href="https://wa.me/917250656346?text=Hi%20BiteEz!%20I%20want%20to%20subscribe%20to%20the%20*Lunch%20%2B%20Dinner%20Monthly%20Subscription*.%20Please%20share%20monthly%20details!"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#order-builder"
+              data-subscription-tier="priority"
               class="w-full inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition active:scale-95"
             >
               <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>Subscribe Lunch + Dinner</span>
+              <span>Choose Priority Subscription</span>
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto mt-8 bg-white/10 border border-white/20 rounded-3xl p-5 sm:p-6 text-center">
+        <h3 class="font-heading font-bold text-xl sm:text-2xl text-brand-yellow">Make your plan your own</h3>
+        <p class="mt-2 text-sm sm:text-base text-emerald-50">
+          Select lunch, dinner, or both in the request form. Tell us about extra rotis, add-ons, or changes to your schedule; we can customize your plan and confirm the price on WhatsApp.
+        </p>
       </div>
     </div>
   </section>
@@ -689,8 +705,8 @@
                 class="w-full rounded-xl border-2 border-stone-200 focus:border-brand-forest focus:outline-none px-4 py-3 text-sm font-bold text-stone-800 bg-brand-cream/40"
               >
                 <option value="Single Meal Trial">Single Meal Trial</option>
-                <option value="Lunch Only Monthly Subscription">Lunch Only Monthly Subscription</option>
-                <option value="Lunch + Dinner Monthly Subscription">Lunch + Dinner Monthly Subscription</option>
+                <option value="30-Day Monthly Subscription">30-Day Monthly Subscription</option>
+                <option value="Custom Subscription / Quote">Custom Subscription / Quote</option>
               </select>
             </div>
 
@@ -703,17 +719,32 @@
                 id="meal-tier"
                 class="w-full rounded-xl border-2 border-stone-200 focus:border-brand-forest focus:outline-none px-4 py-3 text-sm font-bold text-stone-800 bg-brand-cream/40"
               >
-                <option value="Regular Lunch (₹70/meal)">Regular Lunch — ₹70 / meal</option>
-                <option value="Priority Lunch (₹80/meal - Extra Roti + Sweets)">Priority Lunch — ₹80 / meal (Extra Roti + Sweets)</option>
+                <option value="Regular Meals (₹70/meal)">Regular Meals — ₹70 / meal</option>
+                <option value="Priority Meals (₹80/meal - sweets 2 days/week)">Priority Meals — ₹80 / meal (sweet 2 days/week)</option>
               </select>
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Meal Time -->
+            <div>
+              <label for="meal-time" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
+                3. Meal Time *
+              </label>
+              <select
+                id="meal-time"
+                class="w-full rounded-xl border-2 border-stone-200 focus:border-brand-forest focus:outline-none px-4 py-3 text-sm font-bold text-stone-800 bg-brand-cream/40"
+              >
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Lunch and Dinner">Lunch and Dinner</option>
+              </select>
+            </div>
+
             <!-- Preferred Day -->
             <div>
               <label for="preferred-day" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
-                3. Preferred Day / Start Date *
+                4. Preferred Start Day *
               </label>
               <select
                 id="preferred-day"
@@ -726,7 +757,7 @@
             <!-- Customer Name -->
             <div>
               <label for="customer-name" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
-                4. Your Name *
+                5. Your Name *
               </label>
               <input
                 type="text"
@@ -741,7 +772,7 @@
           <!-- Delivery Address / Hostel / PG -->
           <div>
             <label for="delivery-address" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
-              5. Delivery Address / Hostel / PG / Office *
+              6. Delivery Address / Hostel / PG / Office *
             </label>
             <input
               type="text"
@@ -751,6 +782,42 @@
               class="w-full rounded-xl border-2 border-stone-200 focus:border-brand-forest focus:outline-none px-4 py-3 text-sm font-medium bg-brand-cream/40"
             />
           </div>
+
+          <div class="rounded-2xl border border-amber-200 bg-brand-cream/50 p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+              <div>
+                <h3 class="font-extrabold text-sm text-brand-forest">Pin your delivery location (optional)</h3>
+                <p class="text-xs text-stone-600 mt-1">Tap the map to place a pin, or use your current location. Add your room/building details in the address field above.</p>
+              </div>
+              <button
+                type="button"
+                id="locate-me-btn"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-forest px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-forestLight transition shrink-0"
+              >
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <span>Use my location</span>
+              </button>
+            </div>
+            <div id="delivery-map" class="w-full rounded-xl border border-amber-200 overflow-hidden" aria-label="Map for choosing delivery location"></div>
+            <p id="delivery-location-status" class="mt-2 text-xs font-semibold text-brand-forest" aria-live="polite">No map pin selected.</p>
+            <p class="mt-1 text-[11px] text-stone-500">The selected coordinates are sent to OpenStreetMap to look up the address. You can edit the address before sending your request.</p>
+            <input type="hidden" id="delivery-location" value="" />
+          </div>
+
+          <div>
+            <label for="subscription-notes" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
+              Custom requests or add-ons (optional)
+            </label>
+            <textarea
+              id="subscription-notes"
+              rows="3"
+              placeholder="For example: extra rotis, add-ons, lunch and dinner, or a schedule change"
+              class="w-full rounded-xl border-2 border-stone-200 focus:border-brand-forest focus:outline-none px-4 py-3 text-sm font-medium bg-brand-cream/40"
+            ></textarea>
+            <p class="mt-1.5 text-xs text-stone-500">Monthly prices cover 30 days. Lunch and dinner together include 60 meals; custom options and add-on prices are confirmed on WhatsApp.</p>
+          </div>
+
+          <p id="subscription-estimate" class="rounded-xl bg-brand-forestPale px-4 py-3 text-sm font-bold text-brand-forest" aria-live="polite"></p>
 
           <!-- Submit Button -->
           <button
@@ -849,6 +916,7 @@
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT: BILINGUAL WEEKLY MENU DATA, 5-COMPARTMENT GRAPHIC & WA    -->
   <!-- ===================================================================== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const WHATSAPP_NUMBER = "917250656346";
 
@@ -1080,7 +1148,7 @@
               <div class="mt-4 bg-brand-forestPale border border-brand-forest/20 rounded-2xl p-3.5 flex items-center gap-3">
                 <i class="fa-solid fa-crown text-brand-orange text-lg shrink-0"></i>
                 <p class="text-xs font-semibold text-brand-forest">
-                  <span class="font-extrabold">Priority Lunch (₹80):</span> Adds <span class="font-bold underline">+1 Extra Butter Roti</span> to this thali + <span class="font-bold underline">Sweets (2 days a week)</span>!
+                  <span class="font-extrabold">Priority Meals (₹80):</span> Includes <span class="font-bold underline">a sweet on 2 days each week</span>; request extra rotis or other add-ons when ordering.
                 </p>
               </div>
             </div>
@@ -1222,6 +1290,47 @@
     // Quick WhatsApp Order Form Submission
     const orderForm = document.getElementById("whatsapp-order-form");
     const formFeedback = document.getElementById("form-feedback");
+    const planTypeSelect = document.getElementById("plan-type");
+    const mealTierSelect = document.getElementById("meal-tier");
+    const mealTimeSelect = document.getElementById("meal-time");
+    const subscriptionEstimate = document.getElementById("subscription-estimate");
+
+    function updateSubscriptionEstimate() {
+      const isMonthly = planTypeSelect.value === "30-Day Monthly Subscription";
+      const isCustom = planTypeSelect.value === "Custom Subscription / Quote";
+      const isPriority = mealTierSelect.value.startsWith("Priority");
+
+      if (isCustom) {
+        subscriptionEstimate.textContent = "Custom plan selected — share your preferred schedule and add-ons; BiteEZ will confirm your quote on WhatsApp.";
+        return;
+      }
+
+      const rate = isPriority ? 80 : 70;
+      if (!isMonthly) {
+        subscriptionEstimate.textContent = `Single meal estimate: ₹${rate}.`;
+        return;
+      }
+
+      const mealCountPerDay = mealTimeSelect.value === "Lunch and Dinner" ? 2 : 1;
+      const total = rate * 30 * mealCountPerDay;
+      const mealsText = mealCountPerDay === 2 ? "60 meals" : "30 meals";
+      const bonusThalis = mealCountPerDay === 2 ? 4 : 2;
+      subscriptionEstimate.textContent = `Estimated 30-day total: ₹${total.toLocaleString("en-IN")} for ${mealsText}. Includes ${bonusThalis} extra special thalis; extras, if requested, are confirmed separately.`;
+    }
+
+    [planTypeSelect, mealTierSelect, mealTimeSelect].forEach(select => {
+      select.addEventListener("change", updateSubscriptionEstimate);
+    });
+
+    document.querySelectorAll("[data-subscription-tier]").forEach(link => {
+      link.addEventListener("click", () => {
+        planTypeSelect.value = "30-Day Monthly Subscription";
+        mealTierSelect.value = link.dataset.subscriptionTier === "priority"
+          ? "Priority Meals (₹80/meal - sweets 2 days/week)"
+          : "Regular Meals (₹70/meal)";
+        updateSubscriptionEstimate();
+      });
+    });
 
     function showFeedback(message, isError = false) {
       formFeedback.classList.remove(
@@ -1238,18 +1347,145 @@
       }
     }
 
+    const deliveryLocationInput = document.getElementById("delivery-location");
+    const deliveryLocationStatus = document.getElementById("delivery-location-status");
+    const deliveryAddressInput = document.getElementById("delivery-address");
+    const locateMeButton = document.getElementById("locate-me-btn");
+    if (window.L) {
+      const deliveryMap = L.map("delivery-map").setView([22.9734, 78.6569], 5);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(deliveryMap);
+
+      let deliveryMarker = null;
+      let reverseGeocodeTimer = null;
+      let reverseGeocodeController = null;
+      let lastReverseGeocodeStartedAt = 0;
+
+      function findDeliveryAddress(latitude, longitude) {
+        window.clearTimeout(reverseGeocodeTimer);
+        if (reverseGeocodeController) {
+          reverseGeocodeController.abort();
+          reverseGeocodeController = null;
+        }
+
+        deliveryLocationStatus.textContent = `Pinned location: ${deliveryLocationInput.value} — finding address...`;
+        const timeSinceLastRequest = Date.now() - lastReverseGeocodeStartedAt;
+        const waitTime = Math.max(1000, 1100 - timeSinceLastRequest);
+
+        reverseGeocodeTimer = window.setTimeout(async () => {
+          const controller = new AbortController();
+          reverseGeocodeController = controller;
+          lastReverseGeocodeStartedAt = Date.now();
+
+          try {
+            const query = new URLSearchParams({
+              format: "jsonv2",
+              lat: latitude.toFixed(6),
+              lon: longitude.toFixed(6),
+              zoom: "18"
+            });
+            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${query}`, {
+              headers: { Accept: "application/json" },
+              signal: controller.signal
+            });
+            if (!response.ok) {
+              throw new Error(`Address lookup failed (HTTP ${response.status}).`);
+            }
+
+            const result = await response.json();
+            if (controller !== reverseGeocodeController) {
+              return;
+            }
+            if (!result.display_name) {
+              throw new Error("No street address was found for this map pin.");
+            }
+
+            deliveryAddressInput.value = result.display_name;
+            deliveryLocationStatus.textContent = `Pinned location: ${deliveryLocationInput.value} — address added.`;
+          } catch (error) {
+            if (error.name === "AbortError" || controller !== reverseGeocodeController) {
+              return;
+            }
+            deliveryLocationStatus.textContent = `Pinned location: ${deliveryLocationInput.value} — address lookup unavailable. Please enter the address manually.`;
+          }
+        }, waitTime);
+      }
+
+      function updateDeliveryLocation(latitude, longitude) {
+        deliveryLocationInput.value = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+        findDeliveryAddress(latitude, longitude);
+      }
+
+      function pinDeliveryLocation(latitude, longitude) {
+        if (!deliveryMarker) {
+          deliveryMarker = L.marker([latitude, longitude], { draggable: true }).addTo(deliveryMap);
+          deliveryMarker.on("dragend", () => {
+            const position = deliveryMarker.getLatLng();
+            updateDeliveryLocation(position.lat, position.lng);
+          });
+        } else {
+          deliveryMarker.setLatLng([latitude, longitude]);
+        }
+
+        deliveryMap.setView([latitude, longitude], Math.max(deliveryMap.getZoom(), 15));
+        updateDeliveryLocation(latitude, longitude);
+      }
+
+      deliveryMap.on("click", event => pinDeliveryLocation(event.latlng.lat, event.latlng.lng));
+
+      locateMeButton.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showFeedback("Your browser does not support location access. Tap the map to place a delivery pin.", true);
+          return;
+        }
+
+        locateMeButton.disabled = true;
+        locateMeButton.querySelector("span").textContent = "Finding location...";
+        navigator.geolocation.getCurrentPosition(
+          position => {
+            pinDeliveryLocation(position.coords.latitude, position.coords.longitude);
+            locateMeButton.disabled = false;
+            locateMeButton.querySelector("span").textContent = "Use my location";
+          },
+          error => {
+            locateMeButton.disabled = false;
+            locateMeButton.querySelector("span").textContent = "Use my location";
+            showFeedback(`Could not get your location: ${error.message}. You can still tap the map to place a pin.`, true);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    } else {
+      deliveryLocationStatus.textContent = "Map could not be loaded. Please enter the full delivery address above.";
+      locateMeButton.disabled = true;
+    }
+
     orderForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const planType = document.getElementById("plan-type").value;
       const mealTier = document.getElementById("meal-tier").value;
+      const mealTime = document.getElementById("meal-time").value;
       const preferredDay = document.getElementById("preferred-day").value;
       const name = document.getElementById("customer-name").value.trim();
       const address = document.getElementById("delivery-address").value.trim();
+      const subscriptionNotes = document.getElementById("subscription-notes").value.trim();
+      const deliveryLocation = deliveryLocationInput.value;
 
       if (!name || !address) {
         showFeedback("Please fill in your Name and Delivery Address / Hostel / PG.", true);
         return;
       }
+
+      const monthlyBonus = planType !== "30-Day Monthly Subscription"
+        ? "Please confirm eligibility"
+        : mealTime === "Lunch and Dinner"
+          ? "4 extra special thalis"
+          : "2 extra special thalis";
+      const mapLink = deliveryLocation
+        ? `https://www.openstreetmap.org/?mlat=${deliveryLocation.split(", ")[0]}&mlon=${deliveryLocation.split(", ")[1]}#map=17/${deliveryLocation.replace(", ", "/")}`
+        : "";
 
       const message = [
         `*New BiteEz Order / Subscription* 🍱`,
@@ -1257,7 +1493,11 @@
         `👤 *Name:* ${name}`,
         `📋 *Plan Type:* ${planType}`,
         `🍽️ *Meal Tier:* ${mealTier}`,
+        `🕒 *Meal Time:* ${mealTime}`,
+        `🎁 *Monthly Bonus:* ${monthlyBonus}`,
         `📅 *Preferred Day / Start:* ${preferredDay}`,
+        `📌 *Delivery map pin:* ${deliveryLocation ? `${deliveryLocation} — ${mapLink}` : "Not selected"}`,
+        ...(subscriptionNotes ? [`✍️ *Custom requests / add-ons:* ${subscriptionNotes}`] : []),
         `📍 *Address / Hostel / PG:* ${address}`,
         `----------------------------------`,
         `Khana Ho Khaas, BiteEz Hai Paas!`
@@ -1273,6 +1513,7 @@
     renderHeroTodayPreview();
     renderWeeklyMenuSection();
     populateFormDays();
+    updateSubscriptionEstimate();
   </script>
 </body>
 </html>
