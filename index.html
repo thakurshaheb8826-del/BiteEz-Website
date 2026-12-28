@@ -804,6 +804,24 @@
             <input type="hidden" id="delivery-location" value="" />
           </div>
 
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="font-extrabold text-sm text-brand-forest">Share your current location</h3>
+                <p class="text-xs text-stone-600 mt-1">Get a Google Maps link and open a WhatsApp message to BiteEz. This shares a one-time location, not continuous live tracking.</p>
+              </div>
+              <button
+                type="button"
+                id="share-location-btn"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1ebe5d] transition shrink-0"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Share on WhatsApp</span>
+              </button>
+            </div>
+            <p id="share-location-status" class="mt-2 text-xs font-semibold text-brand-forest" aria-live="polite"></p>
+          </div>
+
           <div>
             <label for="subscription-notes" class="block text-xs font-extrabold uppercase tracking-wider text-brand-forest mb-2">
               Custom requests or add-ons (optional)
@@ -1351,6 +1369,33 @@
     const deliveryLocationStatus = document.getElementById("delivery-location-status");
     const deliveryAddressInput = document.getElementById("delivery-address");
     const locateMeButton = document.getElementById("locate-me-btn");
+    const shareLocationButton = document.getElementById("share-location-btn");
+    const shareLocationStatus = document.getElementById("share-location-status");
+
+    shareLocationButton.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        shareLocationStatus.textContent = "Your browser does not support location access.";
+        return;
+      }
+
+      shareLocationButton.disabled = true;
+      shareLocationStatus.textContent = "Finding your current location...";
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const { latitude, longitude } = position.coords;
+          const mapsLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+          const message = `Hi BiteEz! Here is my current location: ${mapsLink}`;
+          shareLocationStatus.textContent = "Opening WhatsApp with your location link. Please tap Send to share it.";
+          window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        },
+        error => {
+          shareLocationButton.disabled = false;
+          shareLocationStatus.textContent = `Could not get your location: ${error.message}. Allow location access and try again.`;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    });
+
     if (window.L) {
       const deliveryMap = L.map("delivery-map").setView([22.9734, 78.6569], 5);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -1484,7 +1529,7 @@
           ? "4 extra special thalis"
           : "2 extra special thalis";
       const mapLink = deliveryLocation
-        ? `https://www.openstreetmap.org/?mlat=${deliveryLocation.split(", ")[0]}&mlon=${deliveryLocation.split(", ")[1]}#map=17/${deliveryLocation.replace(", ", "/")}`
+        ? `https://www.google.com/maps?q=${encodeURIComponent(deliveryLocation)}`
         : "";
 
       const message = [
